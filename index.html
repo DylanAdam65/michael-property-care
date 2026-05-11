@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Complete Property Care | Painting, Landscaping & Tree Services</title>
+    <meta name="description" content="Premium residential painting, custom hardscaping, professional lawn care, and certified tree removal services by Michael Complete Property Care.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-base: #0B0E0D;       /* Deepest Obsidian */
+            --bg-panel: #141A17;      /* Subtle panel contrast */
+            --text-main: #EAE8E3;     /* Bone White */
+            --text-muted: #8A958E;    
+            
+            --accent-paint: #C2593A;  /* Terracotta */
+            --accent-lawn: #4A5D4E;   /* Sage */
+            --accent-tree: #D48135;   /* Amber */
+            
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; background: var(--bg-base); }
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background: var(--bg-base);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; line-height: 1.05; }
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+        ul { list-style: none; }
+
+        /* --- BUTTONS (CRO) --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 2.5rem;
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(234, 232, 227, 0.3);
+            color: var(--text-main);
+            background: transparent;
+            transition: all 0.4s var(--ease-out);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 100%; left: 0; width: 100%; height: 100%;
+            background: var(--text-main);
+            transition: transform 0.4s var(--ease-out);
+            z-index: -1;
+        }
+
+        .btn:hover { color: var(--bg-base); border-color: transparent; }
+        .btn:hover::before { transform: translateY(-100%); }
+
+        .btn-paint:hover::before { background: var(--accent-paint); }
+        .btn-paint:hover { color: #fff; }
+        
+        .btn-lawn:hover::before { background: var(--accent-lawn); }
+        .btn-lawn:hover { color: #fff; }
+        
+        .btn-tree:hover::before { background: var(--accent-tree); }
+        .btn-tree:hover { color: #121614; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 2rem 4vw;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            color: #fff;
+            pointer-events: none; /* Let clicks pass through empty space */
+        }
+        header > * { pointer-events: auto; } /* Re-enable clicks on links */
+
+        .logo { font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { display: block; font-size: 0.6rem; letter-spacing: 3px; font-weight: 500; opacity: 0.7; }
+        
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- STACKING PANELS LAYOUT --- */
+        .stack-container { position: relative; }
+        
+        .panel {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 -20px 60px rgba(0,0,0,0.8);
+        }
+
+        /* --- SPLIT LAYOUT UTILS --- */
+        .split-content {
+            flex: 1;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 8vw 6vw;
+            position: relative;
+            z-index: 2;
+        }
+        .split-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        .split-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transform: scale(1.1);
+        }
+
+        /* --- PANEL 1: HERO --- */
+        .panel-hero { background: var(--bg-base); z-index: 1; box-shadow: none; }
+        .panel-hero .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, rgba(11, 14, 13, 0.95) 20%, rgba(11, 14, 13, 0.3)), 
+                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            z-index: 0;
+        }
+        .hero-text { position: relative; z-index: 1; width: 70%; padding-left: 2vw; }
+        .hero-text h1 { font-size: 6vw; margin-bottom: 1.5rem; letter-spacing: -2px; }
+        .hero-text p { font-size: 1.25rem; max-width: 550px; color: var(--text-muted); margin-bottom: 3rem; line-height: 1.8; }
+
+        /* --- PANEL 2: PAINTING --- */
+        .panel-paint { background: #130E0C; z-index: 2; }
+        .panel-paint h2 { color: var(--accent-paint); font-size: 4.5vw; margin-bottom: 1.5rem; }
+        
+        /* --- PANEL 3: LAWN & LANDSCAPING --- */
+        .panel-lawn { background: #0D120F; z-index: 3; flex-direction: row-reverse; } 
+        .panel-lawn h2 { color: var(--accent-lawn); font-size: 4.5vw; margin-bottom: 1.5rem; }
+
+        /* --- PANEL 4: TREE & STUMP --- */
+        .panel-tree { background: #14110C; z-index: 4; }
+        .panel-tree h2 { color: var(--accent-tree); font-size: 4.5vw; margin-bottom: 1.5rem; line-height: 1; }
+
+        .division-desc { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 500px; }
+        .seo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 3rem; }
+        .seo-list li { 
+            position: relative; padding-left: 1.5rem; font-size: 0.95rem; font-weight: 500; color: #D1D5D2;
+        }
+        .seo-list li::before {
+            content: '•'; position: absolute; left: 0; color: rgba(255,255,255,0.3); font-size: 1.5rem; line-height: 0.8;
+        }
+
+        /* --- PORTFOLIO & WORK --- */
+        .static-flow { position: relative; z-index: 10; background: var(--bg-base); }
+        .gallery-section { padding: 8vw 4vw; }
+        .section-title { font-size: 3.5vw; margin-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;}
+        
+        .grid-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .gallery-item { position: relative; aspect-ratio: 3/4; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,14,13,0.9), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay span { font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 0.5rem;}
+        .gallery-overlay p { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section { display: flex; border-top: 1px solid rgba(255,255,255,0.05); }
+        .contact-info { flex: 1; padding: 8vw 6vw; background: var(--bg-panel); }
+        .contact-form { flex: 1.2; padding: 8vw 6vw; }
+
+        .contact-info h2 { font-size: 4vw; margin-bottom: 1.5rem; }
+        .contact-info p { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 3rem; max-width: 400px;}
+        
+        .social-link-wrapper { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+        .social-link { display: block; group; }
+        .social-title { font-family: var(--font-head); font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 10px;}
+        .social-title::before { content: '↗'; transition: transform 0.3s ease; }
+        .social-link:hover .social-title::before { transform: translate(3px, -3px); }
+        .social-sub { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Minimal Form */
+        .input-row { display: flex; gap: 2rem; }
+        .input-group { margin-bottom: 3.5rem; position: relative; flex: 1; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(234, 232, 227, 0.2);
+            color: var(--text-main); font-family: var(--font-body); font-size: 1.2rem; padding: 12px 0; border-radius: 0;
+            transition: border-color 0.3s ease;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none; border-bottom-color: var(--text-main);
+        }
+        .input-group label {
+            position: absolute; top: -20px; left: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);
+        }
+        .input-group textarea { resize: vertical; min-height: 120px; }
+        .input-group select option { background: var(--bg-base); color: var(--text-main); }
+
+        /* --- DETAILED HIGH-END FOOTER --- */
+        footer {
+            position: relative;
+            background: #060807;
+            padding: 6vw 4vw 2vw;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Gradient Lightning/Glow Effect */
+        footer::before {
+            content: ''; position: absolute; bottom: -50%; left: 50%; transform: translateX(-50%);
+            width: 100vw; height: 100%;
+            background: radial-gradient(ellipse at bottom, rgba(194, 89, 58, 0.12) 0%, rgba(74, 93, 78, 0.08) 30%, transparent 65%);
+            filter: blur(50px); z-index: -1; pointer-events: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+        
+        .footer-brand .footer-logo { font-family: var(--font-head); font-size: 2.5rem; margin-bottom: 1rem; line-height: 1;}
+        .footer-brand p { color: var(--text-muted); max-width: 300px; font-size: 0.95rem; }
+        
+        .footer-col h4 { font-size: 1.1rem; color: #fff; margin-bottom: 1.5rem; letter-spacing: 1px; }
+        .footer-col ul { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-col ul a { color: var(--text-muted); font-size: 0.95rem; }
+        .footer-col ul a:hover { color: var(--text-main); padding-left: 5px; }
+
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);
+        }
+        .footer-bottom a { color: var(--text-main); font-weight: 600; }
+        .footer-bottom a:hover { text-decoration: underline; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero-text { width: 90%; }
+            .hero-text h1 { font-size: 8vw; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .panel { flex-direction: column !important; height: auto; min-height: 100vh; position: relative; }
+            .split-content, .split-image { flex: none; width: 100%; }
+            .split-content { padding: 15vw 6vw 10vw; }
+            .split-image { height: 40vh; }
+            .hero-text { padding-top: 25vh; }
+            .hero-text h1 { font-size: 12vw; }
+            .seo-list { grid-template-columns: 1fr; gap: 0.5rem; }
+            .contact-section { flex-direction: column; }
+            .input-row { flex-direction: column; gap: 0; }
+            .grid-gallery { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links { display: none; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MICHAEL <span>Property Care</span></div>
+        <nav class="nav-links">
+            <a href="#divisions">Divisions</a>
+            <a href="#portfolio">Our Work</a>
+            <a href="#contact">Consultation</a>
+        </nav>
+    </header>
+
+    <div class="stack-container" id="divisions">
+        
+        <section class="panel panel-hero">
+            <div class="hero-bg"></div>
+            <div class="split-content">
+                <div class="hero-text">
+                    <h1 class="gs-title">Complete Property Excellence.</h1>
+                    <p class="gs-fade">One trusted name, three dedicated divisions. Delivering high-end residential painting, professional landscaping, and certified tree removal tailored to elevate your entire property.</p>
+                    <a href="#contact" class="btn gs-fade">Request A Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-paint">
+            <div class="split-content">
+                <h2>Michael Custom Painting</h2>
+                <p class="division-desc">Transforming interiors and protecting exteriors with premium residential painting. Our meticulous prep work ensures flawless, long-lasting finishes for every surface.</p>
+                <ul class="seo-list">
+                    <li>Custom Cabinet Refinishing</li>
+                    <li>Interior Residential Painting</li>
+                    <li>Exterior Home Painting</li>
+                    <li>Deck Staining & Restoration</li>
+                    <li>Drywall Repair & Texture</li>
+                    <li>Premium Wood Finishing</li>
+                </ul>
+                <div>
+                    <a href="https://www.facebook.com/Michaelcustompainting/" target="_blank" rel="noopener" class="btn btn-paint">Visit Custom Painting</a>
+                </div>
+            </div>
+            <div class="split-image gs-img-wrap">
+                <img src="https://scontent.fkhi10-1.fna.fbcdn.net/v/t39.30808-6/648810800_1266350625700681_5055478062324111311_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=zBGLvONSP8EQ7kNvwFTOSai&_nc_oc=Adp36eKjQQosY4XsUDg3tHWjHMbjgUMV69rt-G2CCZcUYE6knM1tE8NDk91piHW-xxc&_nc_zt=23&_nc_ht=scontent.fkhi10-1.fna&_nc_gid=zQCu8fJiwYH5xcaKru3FKA&_nc_ss=7b2a8&oh=00_Af4tZ6c5UAJD1_ub87t9wm0Mkzh7NvTYFgnKkrKyv8ET9Q&oe=6A081796" alt="Professional Cabinet Refinishing" class="gs-img-para">
+            </div>
+        </section>
+
+        <section class="panel panel-lawn">
+            <div class="split-content">
+                <h2>Michael Tree & Landscaping LLC</h2>
+                <p class="division-desc">Architectural hardscaping and professional lawn maintenance designed to enhance your curb appeal. We build sustainable, beautiful outdoor living spaces.</p>
+                <ul class="seo-list">
+                    <li>Custom Hardscape Design</li>
+                    <li>Retaining Walls & Pavers</li>
+                    <li>Professional Lawn Care</li>
+                    <li>Sod Installation & Seeding</li>
+                    <li>Custom Fencing & Pergolas</li>
+                    <li>Seasonal Property Cleanups</li>
+                </ul>
+                <div>
+                    <a href="https://www.facebook.com/GAlawncareservices918" target="_blank" rel="noopener" class="btn btn-lawn">Visit Tree & Landscaping LLC</a>
+                </div>
+            </div>
+            <div class="split-image gs-img-wrap">
+                <img src="https://scontent.fkhi10-1.fna.fbcdn.net/v/t39.30808-6/482203363_122097425030800149_7982591952875717477_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_ohc=shUQOpICHLoQ7kNvwHUMZE9&_nc_oc=Adq4u7tk0azt15Qh7gxWYMrhGixj042uLNWspGl1ZPikKDi9msEAgBvw9RsLwtYDPZ4&_nc_zt=23&_nc_ht=scontent.fkhi10-1.fna&_nc_gid=0lyRjE9w5id--9hfBA05-Q&_nc_ss=7b2a8&oh=00_Af43-goWNV2WwBSHhUutqIFXtYqgzEQkNo1fTlXizt0eNg&oe=6A084A14" alt="Custom Landscaping and Hardscaping" class="gs-img-para">
+            </div>
+        </section>
+
+        <section class="panel panel-tree">
+            <div class="split-content">
+                <h2>Top Green Landscaping & Tree</h2>
+                <p class="division-desc">Equipped for the heaviest jobs. Our certified arbor team handles high-risk tree removal, massive property clearing, and rapid storm response with absolute safety.</p>
+                <ul class="seo-list">
+                    <li>Hazardous Tree Removal</li>
+                    <li>Professional Stump Grinding</li>
+                    <li>Canopy Trimming & Pruning</li>
+                    <li>Emergency Storm Damage</li>
+                    <li>Heavy Tractor Clearing</li>
+                    <li>Winter Snow Removal</li>
+                </ul>
+                <div>
+                    <a href="https://www.facebook.com/profile.php?id=100083065912391" target="_blank" rel="noopener" class="btn btn-tree">Visit Top Green Tree Services</a>
+                </div>
+            </div>
+            <div class="split-image gs-img-wrap">
+                <img src="https://scontent.fkhi10-1.fna.fbcdn.net/v/t39.30808-6/661636542_936922369086618_5707523073847972983_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=7b2446&_nc_ohc=UXpGp28aZHwQ7kNvwHaGoKe&_nc_oc=Adp6xnOq-7p3nqYPHE3rOTwj12fcv0O_GjBZrvhras43rCYBH126pc8rH7bIIZcgfjo&_nc_zt=23&_nc_ht=scontent.fkhi10-1.fna&_nc_gid=drzgeycIMQvyhLcexQSXLw&_nc_ss=7b2a8&oh=00_Af66ZMYqd4Ya_7xTjs_mVxC732zZYanJCMtQl2DJ5nunAg&oe=6A0835BC" alt="Professional Hazardous Tree Removal" class="gs-img-para">
+            </div>
+        </section>
+
+    </div> <div class="static-flow">
+        
+        <section class="gallery-section" id="portfolio">
+            <h2 class="section-title">Showcase of Work</h2>
+            <div class="grid-gallery">
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://www.starkconstruct.com/wp-content/uploads/2025/03/exterior-plaster.jpg" alt="Exterior Paint">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-paint)">Exterior Coatings</span>
+                        <p>Weather-resistant residential painting.</p>
+                    </div>
+                </div>
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://scontent.fkhi10-1.fna.fbcdn.net/v/t39.30808-6/649291663_1266355652366845_5705266812044336830_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_ohc=1RMOMcz7ye4Q7kNvwFmUBIY&_nc_oc=AdrS-0X0FD6zmM0mYXAbxhYMd0HDNhUB5RPmDdJD_XSkiItByam5MdK4CflGgIEVKHs&_nc_zt=23&_nc_ht=scontent.fkhi10-1.fna&_nc_gid=MDLBDKnn3cNyemKQPszRfA&_nc_ss=7b2a8&oh=00_Af5_Uci706HYCBidvBWHdiZCzSvhAPRqOutqJJu2kDK_Zw&oe=6A082DBF" alt="Cabinet Refinishing">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-paint)">Cabinet Refinishing</span>
+                        <p>Factory-smooth kitchen transformations.</p>
+                    </div>
+                </div>
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://scontent.fkhi10-1.fna.fbcdn.net/v/t39.30808-6/483488013_122097424544800149_2834069301343564729_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=ZQz1e4nrAQgQ7kNvwEJLtAh&_nc_oc=AdqP_l_Su58nEjovXB7HFea1vAK0KzDys1c-mn5tNh2uEkCqPWvJB-bIxdEOvVPzHrs&_nc_zt=23&_nc_ht=scontent.fkhi10-1.fna&_nc_gid=UW90gc98CQhzA3kh-nNo9Q&_nc_ss=7b2a8&oh=00_Af4Fh5xwbYTSFhqul1S9Sw7RrhoVjg2XFB2Cg1nbeFxg3w&oe=6A0817DF" alt="Hardscaping">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-lawn)">Custom Hardscaping</span>
+                        <p>Structural retaining walls and patios.</p>
+                    </div>
+                </div>
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://www.thespruce.com/thmb/VR2Aep3uFVTTFk2-SgoFvFMySeQ=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/spring-lawn-care-2132455-09-df14429ef98948e69439952f6e7287fa.jpg" alt="Lawn Care">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-lawn)">Lawn Maintenance</span>
+                        <p>Precision mowing, edging, and care.</p>
+                    </div>
+                </div>
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E12AQGG9gBcJTsA1Q/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1733770139881?e=2147483647&v=beta&t=9gsLjjfmwzJPYeOSUeh2EdizHTmNSL-TTjuVUrNuAks" alt="Tree Clearing">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-tree)">Hazardous Removal</span>
+                        <p>Safe climbing and felling near structures.</p>
+                    </div>
+                </div>
+                <div class="gallery-item gs-grid-item">
+                    <img src="https://rootsgrinding.com/wp-content/uploads/2025/03/DSC00018_3-1920w.webp" alt="Stump Grinding">
+                    <div class="gallery-overlay">
+                        <span style="color: var(--accent-tree)">Stump Grinding</span>
+                        <p>Complete root removal and land leveling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="contact-info">
+                <h2>Initiate a Project.</h2>
+                <p>Select your required service division. Our management team will review your details and contact you for an accurate, on-site digital estimate.</p>
+                
+                <div class="social-link-wrapper">
+                    <a href="https://www.facebook.com/Michaelcustompainting/" target="_blank" class="social-link">
+                        <div class="social-title" style="color: var(--accent-paint)">Michael Custom Painting</div>
+                        <div class="social-sub">Interior • Exterior • Cabinets</div>
+                    </a>
+                    <a href="https://www.facebook.com/GAlawncareservices918" target="_blank" class="social-link">
+                        <div class="social-title" style="color: var(--accent-lawn)">Michael Tree & Landscaping LLC</div>
+                        <div class="social-sub">Lawncare • Hardscapes • Fencing</div>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100083065912391" target="_blank" class="social-link">
+                        <div class="social-title" style="color: var(--accent-tree)">Top Green Landscaping & Tree</div>
+                        <div class="social-sub">Removals • Grinding • Tractor Work</div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label>Select Required Division</label>
+                        <select required>
+                            <option value="" disabled selected>Choose a specialized service...</option>
+                            <option value="paint">Michael Custom Painting (Paint & Stain)</option>
+                            <option value="lawn">Michael Tree & Landscaping LLC (Lawn & Hardscape)</option>
+                            <option value="tree">Top Green Landscaping & Tree (Tree Care & Removals)</option>
+                            <option value="multiple">Full Property Care (Multiple Services)</option>
+                        </select>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" required placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Property Address</label>
+                        <input type="text" required placeholder="123 Main St, City, State">
+                    </div>
+                    <div class="input-group">
+                        <label>Project Scope</label>
+                        <textarea required placeholder="Please describe the size and specifics of your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">MICHAEL</div>
+                    <p>Complete Property Care. Delivering uncompromised quality from the soil to the canopy, inside and out.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Divisions</h4>
+                    <ul>
+                        <li><a href="https://www.facebook.com/Michaelcustompainting/" target="_blank">Custom Painting</a></li>
+                        <li><a href="https://www.facebook.com/GAlawncareservices918" target="_blank">Tree & Landscaping LLC</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=100083065912391" target="_blank">Top Green Tree Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#divisions">Cabinet Refinishing</a></li>
+                        <li><a href="#divisions">Custom Hardscaping</a></li>
+                        <li><a href="#divisions">Hazardous Tree Removal</a></li>
+                        <li><a href="#divisions">Exterior Coatings</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#portfolio">Our Portfolio</a></li>
+                        <li><a href="#contact">Request Estimate</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Michael Complete Property Care. All rights reserved.</div>
+                <div>DEVELOPED BY <a href="http://www.skyloftdigital.com" target="_blank" rel="noopener noreferrer">SKYLOFT DIGITAL</a></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Load Animations
+            const tl = gsap.timeline();
+            tl.from(".gs-title", { y: 60, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.2 })
+              .from(".gs-fade", { y: 20, opacity: 0, duration: 1, stagger: 0.2, ease: "power2.out" }, "-=0.6");
+
+            // Parallax effect for the images inside sticky panels
+            const images = document.querySelectorAll('.gs-img-para');
+            images.forEach(img => {
+                gsap.to(img, {
+                    yPercent: 15,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: img.parentElement.parentElement, // Trigger on the panel
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Grid reveal animation
+            gsap.from(".gs-grid-item", {
+                scrollTrigger: {
+                    trigger: ".grid-gallery",
+                    start: "top 85%"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+</html>
